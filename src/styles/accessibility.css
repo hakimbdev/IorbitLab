@@ -1,0 +1,5 @@
+.footer-top nav>a{min-height:44px}
+.story-dot{min-width:44px;min-height:44px}
+.form-field input:disabled,.form-field textarea:disabled,.form-field select:disabled{opacity:.5;cursor:not-allowed}
+@media(forced-colors:active){.primary,.secondary,.icon-button,.orbit-control,.filter-tabs button{border:1px solid ButtonText}.orbit-control.is-active,.filter-tabs .is-active{outline:2px solid Highlight}.tag{border-color:CanvasText}.team-orbit,.art-orbit{border-color:CanvasText}}
+@media(prefers-reduced-motion:reduce){.story-card,.service-chapter,.page-intro,.section-heading,.post-row{transform:none!important;opacity:1!important}}

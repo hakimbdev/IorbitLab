@@ -1,0 +1,32 @@
+name: IOTSL quality checks
+on:
+ push:
+ pull_request:
+jobs:
+ verify:
+  runs-on: ubuntu-latest
+  env:
+   VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+   VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+   SITE_URL: ${{ vars.SITE_URL }}
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with:
+      node-version: 22
+      cache: npm
+   - run: npm ci
+   - run: npx tsc --project tsconfig.app.json --noEmit --strict
+   - run: npx tsc --project tsconfig.node.json --noEmit
+   - run: npx eslint src
+   - run: node --test tests/site-contracts.test.mjs
+   - run: npx vite build
+   - run: npm install --no-save @playwright/test @axe-core/playwright
+   - run: npx playwright install --with-deps chromium
+   - run: npx playwright test
+   - uses: actions/upload-artifact@v4
+     if: failure()
+     with:
+      name: playwright-results
+      path: test-results/
+   - run: npx --yes @lhci/cli autorun

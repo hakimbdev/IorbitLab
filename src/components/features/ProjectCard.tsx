@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import type { LabProject } from '@/types/lab';
+interface ProjectCardProps { project: LabProject }
+export default function ProjectCard({project}:ProjectCardProps) {return <Link to={`/work/${project.slug}`} className="project-card depth-card group">{project.image_url?<img src={project.image_url} alt={`${project.title} project preview`} loading="lazy" width="800" height="500" className="aspect-[8/5] w-full object-cover"/>:<div className="project-placeholder" aria-hidden="true"><span>{project.title.slice(0,1)}</span><div/></div>}<div className="p-7"><div className="flex items-start justify-between gap-4"><h2 className="font-display text-2xl">{project.title}</h2><ArrowUpRight size={20} className="shrink-0 text-cyan transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"/></div><p className="mt-4 leading-7 text-muted">{project.summary}</p><div className="mt-5 flex flex-wrap gap-2">{project.stack.map(item=><span key={item} className="tag">{item}</span>)}</div></div></Link>;}

@@ -1,0 +1,27 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Toaster } from 'sonner';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import ScrollManager from '@/components/layout/ScrollManager';
+import MotionRoot from '@/components/layout/MotionRoot';
+import SmoothScroll from '@/components/layout/SmoothScroll';
+import Home from '@/pages/Home';
+const Services=lazy(()=>import('@/pages/Services'));
+const ServiceDetail=lazy(()=>import('@/pages/ServiceDetail'));
+const Academy=lazy(()=>import('@/pages/Academy'));
+const CourseDetail=lazy(()=>import('@/pages/CourseDetail'));
+const Work=lazy(()=>import('@/pages/Work'));
+const ProjectDetail=lazy(()=>import('@/pages/ProjectDetail'));
+const About=lazy(()=>import('@/pages/About'));
+const Blog=lazy(()=>import('@/pages/Blog'));
+const PostDetail=lazy(()=>import('@/pages/PostDetail'));
+const Careers=lazy(()=>import('@/pages/Careers'));
+const Contact=lazy(()=>import('@/pages/Contact'));
+const Privacy=lazy(()=>import('@/pages/Privacy'));
+const Terms=lazy(()=>import('@/pages/Terms'));
+const ImageCredits=lazy(()=>import('@/pages/ImageCredits'));
+const NotFound=lazy(()=>import('@/pages/NotFound'));
+const queryClient=new QueryClient({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:false}}});
+export default function App() {return <QueryClientProvider client={queryClient}><BrowserRouter><a href="#content" className="skip-link">Skip to content</a><Header/><div id="content" tabIndex={-1}><Suspense fallback={<div className="shell min-h-[60vh] py-24" role="status">Connecting to the lab…</div>}><Routes><Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:id" element={<ServiceDetail/>}/><Route path="/academy" element={<Academy/>}/><Route path="/academy/:slug" element={<CourseDetail/>}/><Route path="/work" element={<Work/>}/><Route path="/work/:slug" element={<ProjectDetail/>}/><Route path="/about" element={<About/>}/><Route path="/blog" element={<Blog/>}/><Route path="/blog/:slug" element={<PostDetail/>}/><Route path="/careers" element={<Careers/>}/><Route path="/contact" element={<Contact/>}/><Route path="/privacy" element={<Privacy/>}/><Route path="/terms" element={<Terms/>}/><Route path="/image-credits" element={<ImageCredits/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></div><Footer/><ScrollManager/><MotionRoot/><SmoothScroll/><Toaster position="bottom-right" richColors closeButton/></BrowserRouter></QueryClientProvider>;}

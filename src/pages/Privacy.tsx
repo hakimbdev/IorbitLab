@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom';
+import PageIntro from '@/components/features/PageIntro';
+import Seo from '@/components/features/Seo';
+import { PRIVACY_SECTIONS } from '@/constants/legal';
+export default function Privacy() {return <main><Seo title="Privacy Notice" description="How IOTSL handles enquiry and training-interest information, privacy consent and website preferences."/><PageIntro eyebrow="Privacy / Interim notice" title="Your details. A clear purpose." description="This notice describes the current website. Business identity, a direct privacy contact and retention periods still require confirmation and legal review."/><div className="shell legal-layout pb-24"><nav aria-label="Privacy contents" className="legal-nav">{PRIVACY_SECTIONS.map((section,i)=><a key={section.title} href={`#privacy-${i}`}>{String(i+1).padStart(2,'0')} / {section.title}</a>)}</nav><div>{PRIVACY_SECTIONS.map((section,i)=><section id={`privacy-${i}`} className="legal-section" key={section.title}><h2>{section.title}</h2><p>{section.body}</p></section>)}<Link className="secondary mt-8" to="/contact?type=general">Ask a privacy question</Link></div></div></main>;}

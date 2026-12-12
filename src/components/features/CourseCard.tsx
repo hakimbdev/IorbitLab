@@ -1,0 +1,7 @@
+import { ArrowUpRight, Wifi } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import ServiceIcon from '@/components/features/ServiceIcon';
+import TechVisual from '@/components/features/TechVisual';
+import type { LabCourse } from '@/types/lab';
+interface CourseCardProps { course: LabCourse }
+export default function CourseCard({course}:CourseCardProps) { return <Link to={`/academy/${course.slug}`} className="course-card depth-card group"><div className="course-card-image"><TechVisual image={course.discipline} caption={false} sizes="(min-width: 1440px) 640px, (min-width: 768px) 45vw, 100vw"/><span className="course-image-badge"><ServiceIcon id={course.discipline} size={20}/>IOTSL / ACADEMY</span></div><div className="p-6 sm:p-8"><div className="mb-4 flex items-center justify-between gap-3"><span className="tag">{course.status==='open'?'Registration open':course.status==='closed'?'Registration closed':'Programme preview'}</span><Wifi size={16} className="text-muted"/></div><h2 className="font-display text-2xl font-medium tracking-tight">{course.title}</h2><p className="mt-4 leading-7 text-muted">{course.summary}</p><div className="mt-6 flex items-center justify-between border-t pt-5"><span className="text-sm text-muted">{course.format} · {course.duration??'Duration to be confirmed'}</span><ArrowUpRight size={20} className="text-cyan transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></div></div></Link>; }

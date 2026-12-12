@@ -1,0 +1,9 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import PageIntro from '@/components/features/PageIntro';
+import ServiceChapter from '@/components/features/ServiceChapter';
+import FinalCta from '@/components/features/FinalCta';
+import Seo from '@/components/features/Seo';
+import { SERVICES } from '@/constants/services';
+const noop=()=>undefined;
+export default function Services() {return <main><Seo title="Services" description="Software development, artificial intelligence, data analytics and video creation, built around real business problems."/><PageIntro eyebrow="What we do" title="Your challenge. Our shared orbit." description="Four connected disciplines. One practical approach: understand the problem, choose the right tools, and create something useful."><Link className="primary" to="/contact?type=project">Start a Project<ArrowUpRight size={18}/></Link></PageIntro><section className="shell pb-20">{SERVICES.map((service,i)=><ServiceChapter key={service.id} service={service} reverse={i%2===1} onActive={noop}/>)}</section><section className="shell pb-24"><p className="eyebrow mb-5">How we work</p><h2 className="section-title">A clear route from idea to delivery.</h2><div className="process-grid mt-10">{[['01','Listen & define','Understand the people, problem and constraints. Agree a useful scope.'],['02','Design & prototype','Make the important ideas visible. Test the assumptions early.'],['03','Build & review','Create in focused steps with clear feedback and quality checks.'],['04','Deliver & evolve','Hand over with documentation and plan what comes next.']].map(([n,title,body])=><article key={n}><span className="text-action text-sm">{n} /</span><h3 className="font-display text-xl mt-5">{title}</h3><p className="mt-4 leading-7 text-muted">{body}</p></article>)}</div></section><FinalCta/></main>;}
